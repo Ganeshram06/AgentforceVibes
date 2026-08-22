@@ -1,0 +1,131 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="standard:task">
+        <div class="slds-card__body slds-card__body_inner">
+
+            <!-- Success / Error alert -->
+            <template lwc:if={successMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_success slds-m-bottom_small" role="alert">
+                    <lightning-icon icon-name="utility:success" alternative-text="Success" size="x-small"
+                        class="slds-m-right_x-small"></lightning-icon>
+                    <p data-id="success-message">{successMessage}</p>
+                </div>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <lightning-icon icon-name="utility:error" alternative-text="Error" size="x-small"
+                        class="slds-m-right_x-small"></lightning-icon>
+                    <p data-id="error-message">{errorMessage}</p>
+                </div>
+            </template>
+
+            <!-- Form -->
+            <lightning-layout multiple-rows>
+
+                <!-- Subject (required) -->
+                <lightning-layout-item size="12" padding="around-small">
+                    <lightning-input
+                        label="Subject"
+                        name="subject"
+                        value={formData.subject}
+                        required
+                        message-when-value-missing="Subject is required."
+                        max-length="255"
+                        data-id="input-subject"
+                        onchange={handleFieldChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+
+                <!-- Status -->
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-combobox
+                        label="Status"
+                        name="status"
+                        value={formData.status}
+                        options={statusOptions}
+                        required
+                        message-when-value-missing="Status is required."
+                        data-id="input-status"
+                        onchange={handleFieldChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+
+                <!-- Priority -->
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-combobox
+                        label="Priority"
+                        name="priority"
+                        value={formData.priority}
+                        options={priorityOptions}
+                        required
+                        message-when-value-missing="Priority is required."
+                        data-id="input-priority"
+                        onchange={handleFieldChange}
+                    ></lightning-combobox>
+                </lightning-layout-item>
+
+                <!-- Due Date -->
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input
+                        label="Due Date"
+                        name="activityDate"
+                        type="date"
+                        value={formData.activityDate}
+                        data-id="input-activityDate"
+                        onchange={handleFieldChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+
+                <!-- Related To (WhatId) -->
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input
+                        label="Related To (Record Id)"
+                        name="whatId"
+                        value={formData.whatId}
+                        placeholder="e.g. 0010000000XXXXX"
+                        data-id="input-whatId"
+                        onchange={handleFieldChange}
+                    ></lightning-input>
+                </lightning-layout-item>
+
+                <!-- Description -->
+                <lightning-layout-item size="12" padding="around-small">
+                    <lightning-textarea
+                        label="Description"
+                        name="description"
+                        value={formData.description}
+                        max-length="32000"
+                        data-id="input-description"
+                        onchange={handleFieldChange}
+                    ></lightning-textarea>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <!-- Actions -->
+            <div class="slds-card__footer slds-grid slds-grid_align-end slds-m-top_small">
+                <lightning-button
+                    label="Cancel"
+                    onclick={handleCancel}
+                    class="slds-m-right_x-small"
+                    data-id="btn-cancel"
+                ></lightning-button>
+                <lightning-button
+                    label={saveLabel}
+                    variant="brand"
+                    onclick={handleSave}
+                    disabled={isSaving}
+                    data-id="btn-save"
+                ></lightning-button>
+            </div>
+
+            <!-- Spinner -->
+            <template lwc:if={isSaving}>
+                <div class="slds-align_absolute-center slds-p-vertical_medium">
+                    <lightning-spinner alternative-text="Saving task" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

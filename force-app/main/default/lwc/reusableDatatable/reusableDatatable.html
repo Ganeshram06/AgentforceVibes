@@ -1,0 +1,95 @@
+<template>
+    <lightning-card title={title} icon-name="standard:account">
+        <!-- Toolbar -->
+        <div slot="actions">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                variant="border-filled"
+                alternative-text="Refresh"
+                title="Refresh"
+                onclick={handleRefresh}
+            ></lightning-button-icon>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <!-- Error state -->
+            <template lwc:if={error}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <lightning-icon
+                        icon-name="utility:error"
+                        alternative-text="Error"
+                        size="x-small"
+                        class="slds-m-right_x-small"
+                    ></lightning-icon>
+                    <p data-id="error-message">{error}</p>
+                </div>
+            </template>
+
+            <!-- Loading spinner -->
+            <template lwc:if={isLoading}>
+                <div class="slds-align_absolute-center slds-p-vertical_large">
+                    <lightning-spinner
+                        alternative-text="Loading records"
+                        size="medium"
+                    ></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Datatable (shown when not loading and no error) -->
+            <template lwc:elseif={showTable}>
+                <!-- Empty state -->
+                <template lwc:if={hasNoData}>
+                    <div class="slds-align_absolute-center slds-p-vertical_large" data-id="empty-state">
+                        <p class="slds-text-color_weak">No records found.</p>
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={records}
+                        columns={columnsWithActions}
+                        sorted-by={sortBy}
+                        sorted-direction={sortDirection}
+                        draft-values={draftValues}
+                        hide-checkbox-column
+                        show-row-number-column={showRowNumbers}
+                        onsort={handleSort}
+                        oncellchange={handleCellChange}
+                        onsave={handleSave}
+                        oncancel={handleCancel}
+                        onrowaction={handleRowAction}
+                    ></lightning-datatable>
+                </template>
+            </template>
+
+            <!-- Pagination footer -->
+            <template lwc:if={hasPagination}>
+                <div class="slds-grid slds-grid_align-center slds-m-top_small pagination-footer">
+                    <lightning-button
+                        label="Previous"
+                        icon-name="utility:chevronleft"
+                        icon-position="left"
+                        disabled={isFirstPage}
+                        onclick={handlePreviousPage}
+                        class="slds-m-right_x-small"
+                    ></lightning-button>
+
+                    <span class="slds-align-middle slds-m-horizontal_small" data-id="page-info">
+                        {pageInfo}
+                    </span>
+
+                    <lightning-button
+                        label="Next"
+                        icon-name="utility:chevronright"
+                        icon-position="right"
+                        disabled={isLastPage}
+                        onclick={handleNextPage}
+                        class="slds-m-left_x-small"
+                    ></lightning-button>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
